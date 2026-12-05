@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>impanneng</title>
+<title>Book</title>
 <meta name="theme-color" content="#060607">
 <link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAA4ElEQVR42u3asQrCMBAA0Fakzp2FLn5E/3/0I7oUnP0EXR2kJtAz0bxbW0p4vbuEI/0wnB5dw3HoGg8AAAAAaDqOWw+Xcc762OV+DV/w3muSAbX82b2zLDVTNEEAAADYBb4ZW925xG6jBADoAb9xAow6MSqB1gF6U2ElAACAc0BwrOst6b1pOssAAP9YAq+pnVoOMgAAAAAAAAAAAAAAAAAASgEs45x9KamWSF27DGgdIHQgkjv8ePd+9JxQCSiBwCgx5pYBAADs3wNST4M1XpeXAR/CDRFNEAAAAAAAtBtPoZ8qEDiHkU4AAAAASUVORK5CYII=">
 <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAACAUlEQVR42u3dsa6CMBiAUTGkzMwkLDwE7z/yECwkzDwCDroKJja10nNWk6u3/fKHFINVCM1+g4u4WwIEDYIGQYOgETQIGgQNggZBI2gQNAgaBA2CRtAgaBA0CBreqWP/wbkds/jHhm2yuwXukwmNSw4QNAgaBI2gQdCQnTr1GzofzkOqfUh93m1C45IDBA2CBkEjaBA0CBoEDYJG0CBoEDQIGgRNUWpL8J3Y3/f1fXETGgSNoEHQIGgQNAgaQYOgIYnodwrd6eKXPZjQuOQAQYOgQdAIGgQNggZBw4eqEJrdMmBCg6BB0CBoBA2CBkGDoEHQCBoEDYIGQcMBT/A/sSxr0vfr+86im9AgaAQNggZBg6ARtCXgSpxDnzg7F059To0JjaBB0CBoEDQIGkGDoEHQIGgQNIIGQYOgQdAgaAQNggZBg6BB0AgaBA2CBkEjaBA0CBoEDYJG0CBoEDQIGgSNoEHQIGgQNByI/juFczsevj5sk1UvSOoeTGhccoCgQdAgaAQNgobs1JbgaVnWv/4cfd/ZRBMaQYOgQdAgaAQNgoYcOYd+cY5rQoOgQdAgaAQNggZBg6BB0BQl+Z3CsyfpxOIJTXnsgwkNggZBI2gQNAgaBE3xqhCa3TJgQoOgQdAgaAQNggZBg6BB0AgaBA2CBkGDoBE0CBoEDYIGQXN5D6tjLGYSqFFoAAAAAElFTkSuQmCC">
@@ -745,9 +745,10 @@
   /* hero */
   .hero { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; min-height: 340px; padding-bottom: 0; }
   .hero-top { display: flex; align-items: center; gap: 8px; } .idx { font-family: "Silkscreen", monospace; font-size: 9px; letter-spacing: .3em; color: var(--accent); margin-right: auto; }
-  .hero-mid { padding: 6px 0; }
-  body .hero h1 { position: relative; margin: 0; font-family: "Silkscreen", monospace; font-weight: 700; font-size: clamp(88px, 16vw, 188px); line-height: .95; letter-spacing: -.02em; color: #fff; text-align: left; }
-  .hero h1::before { content: attr(data-t); position: absolute; left: 0; top: 0; transform: translate(10px, 10px); z-index: -1; color: transparent; -webkit-text-stroke: 1px rgba(255,168,74,.55); letter-spacing: inherit; }
+  .hero { container-type: inline-size; }   /* the title is sized from the card width (cqw) so it always fits */
+  .hero-mid { padding: 6px 0; min-width: 0; }
+  body .hero h1 { position: relative; margin: 0; font-family: "Silkscreen", monospace; font-weight: 700; font-size: clamp(56px, 13vw, 170px); font-size: clamp(56px, 24cqw, 170px); line-height: .95; letter-spacing: -.02em; color: #fff; text-align: left; white-space: nowrap; max-width: 100%; }
+  .hero h1::before { content: attr(data-t); position: absolute; left: 0; top: 0; transform: translate(.055em, .055em); z-index: -1; color: transparent; -webkit-text-stroke: 1px rgba(255,168,74,.55); letter-spacing: inherit; }
   .hero .cursor { margin-left: .08em; }
   .hero .bio { margin-top: 12px; font-size: clamp(12px, 1.5vw, 14px); color: var(--muted); letter-spacing: .12em; text-align: left; } .hero .bio::before { content: "> "; color: var(--accent); }
   .bootlog { font-size: 10px; letter-spacing: .08em; color: var(--dim); line-height: 1.7; }
@@ -894,19 +895,6 @@
   .lnk a.link:hover .go, .lnk a.link:focus-visible .go { color: var(--accent); transform: translate(2px, -2px); }
   .lnk a.link:active { background: rgba(255,168,74,.1); }
 
-  /* work */
-  .proj { border-radius: 8px; background: none; border-color: #1f1f26; }
-  .proj:hover, .proj:focus-visible { background: #121216; border-color: #3a3a44; }
-  .proj .pv { border-radius: 4px; }
-  .proj:hover .pv { box-shadow: none; border-color: rgba(255,255,255,.08); }
-  .proj .pv .run { border-radius: 0; letter-spacing: 0; font-size: 9px; background: var(--accent); }
-  .proj .t1 { letter-spacing: 0; font-size: 15px; font-weight: 600; }
-  .proj .t2 { letter-spacing: 0; font-size: 12px; }
-  .proj .tags { gap: 12px; }
-  .proj .tags span { padding: 0; border: 0; border-radius: 0; letter-spacing: 0; font-size: 11px; color: #6b6b76; }
-  .proj .tags span::before { content: "#"; color: #3a3a44; }
-  .proj .go { letter-spacing: 0; font-size: 14px; }
-  .proj.soon .pv { font-size: 18px; }
 
   /* footer + credit */
   .tile.foot { font-size: 12px; letter-spacing: 0; color: #5c5c66; }
@@ -1026,36 +1014,6 @@
   body:not(.in) > :not(#enter) *::before, body:not(.in) > :not(#enter) *::after,
   html.tab-hidden *, html.tab-hidden *::before, html.tab-hidden *::after { animation-play-state: paused !important; }
 
-  /* ====== MY WORK ====== */
-  .work { grid-column: 1 / -1; grid-row: 5; }
-  .foot { grid-row: 6; }
-  @media (max-width: 900px) { .work, .foot { grid-column: 1 / -1; grid-row: auto; } }
-  .work-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  @media (max-width: 760px) { .work-list { grid-template-columns: minmax(0, 1fr); } }
-  .proj { appearance: none; -webkit-appearance: none; font: inherit; color: var(--text); text-align: left; cursor: pointer; text-decoration: none;
-    display: flex; align-items: center; gap: 16px; width: 100%; min-width: 0; padding: 12px; border-radius: 14px;
-    background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.07);
-    transition: border-color .25s, background .25s; position: relative; overflow: hidden; }
-  .proj:hover, .proj:focus-visible { border-color: var(--accent); background: rgba(255,168,74,.07); }
-  .proj:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .proj .pv { position: relative; flex: none; width: 168px; height: 104px; border-radius: 10px; overflow: hidden;
-    background: #000; border: 1px solid rgba(255,255,255,.08); transition: border-color .3s, box-shadow .3s; }
-  .proj:hover .pv { border-color: rgba(255,168,74,.6); box-shadow: 0 0 22px rgba(255,168,74,.25); }
-  .proj .pv canvas { display: block; width: 100%; height: 100%; }
-  .proj .pv .run { position: absolute; left: 6px; bottom: 5px; font-family: "Silkscreen", monospace; font-size: 8px; letter-spacing: .2em;
-    color: #fff; background: rgba(255,168,74,.85); padding: 2px 5px; border-radius: 4px; }
-  .proj .meta { flex: 1; min-width: 0; display: block; }
-  .proj .t1, .proj .t2 { display: block; }
-  .proj .t1 { font-size: clamp(13px, 1.7vw, 16px); letter-spacing: .1em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .proj .t2 { margin-top: 4px; color: var(--muted); font-size: 11px; letter-spacing: .12em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .proj .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
-  .proj .tags span { font-size: 9px; letter-spacing: .18em; padding: 3px 7px; border-radius: 999px; color: #9a9aa6; border: 1px solid rgba(255,255,255,.1); }
-  .proj .go { flex: none; align-self: center; font-family: "Silkscreen", monospace; font-size: 10px; letter-spacing: .2em; color: var(--accent); transition: transform .25s; }
-  .proj:hover .go { transform: translateX(4px); }
-  .proj.soon { cursor: default; border-style: dashed; color: var(--muted); }
-  .proj.soon:hover { border-color: rgba(255,255,255,.14); background: rgba(255,255,255,.03); }
-  .proj.soon .pv { display: grid; place-items: center; font-family: "Silkscreen", monospace; font-size: 20px; color: var(--dim); }
-  @media (max-width: 480px) { .proj .pv { width: 112px; height: 80px; } .proj .go { display: none; } }
 
   /* ====== SPACE THEME (main page only; the click-to-enter screen keeps its original look) ====== */
   /* the enter screen and the LITE button before entering use the original dark + red palette */
@@ -1075,12 +1033,10 @@
   /* frosted glass tiles, a little clearer so the black hole glows through */
   body .tile { background: linear-gradient(155deg, rgba(14,18,42,.26), rgba(5,7,18,.34)); border: 1px solid rgba(150,170,255,.16);
     -webkit-backdrop-filter: blur(1.5px) brightness(.78); backdrop-filter: blur(1.5px) brightness(.78); box-shadow: inset 0 1px 0 rgba(200,215,255,.07); }
-  .tile .label, .tile .info .t2, .tile .info .t3, .lnk .link, .proj .t2, .proj .tags span, .hero .bio, footer { text-shadow: 0 0 6px #02030a, 0 1px 3px #02030a; }
+  .tile .label, .tile .info .t2, .tile .info .t3, .lnk .link, .hero .bio, footer { text-shadow: 0 0 6px #02030a, 0 1px 3px #02030a; }
   body .tile:hover { border-color: rgba(255,168,74,.45); box-shadow: inset 0 1px 0 rgba(200,215,255,.08); }
   .lite .tile { background: rgba(8,10,24,.93); -webkit-backdrop-filter: none; backdrop-filter: none; }
   .logo span { background-image: linear-gradient(90deg, #ffa84a, #ffd9a0, #9b86ff, #ffc27a, #6fb4ff, #ffd9a0, #ffa84a); }
-  .proj .pv .run { color: #1a0f00; }
-  .proj .tags span, .tile .label { color: #8d93b4; }
   .lnk .link { border-bottom-color: #1b2038; }
   .tile.snap { border-color: #ffc27a; }
   @media (prefers-reduced-motion: reduce) { #prism { transition: none; } }
@@ -1217,7 +1173,7 @@
 <div class="bg-grid" aria-hidden="true"></div>
 
 <div class="topbar">
-  <div class="logo fly t" style="--d:.1s">IMPANNENG.XYZ</div>
+  <div class="logo fly t" style="--d:.1s">Bookwrs.xyz</div>
   <div class="hud-chips fly t" style="--d:.2s"><button type="button" class="chip rb" id="rebuild" title="Replay the intro">replay intro</button></div>
 </div>
 
@@ -1229,8 +1185,8 @@
       <div class="tank" aria-hidden="true"><canvas id="tank"></canvas></div>
       <span class="feed" aria-hidden="true">click to feed</span>
       <div class="hero-mid">
-        <h1>fim<span class="cursor"></span></h1>
-        <div class="bio">hi everyone my g</div>
+        <h1>Book<span class="cursor"></span></h1>
+        <div class="bio">luv you all</div>
       </div>
       <div class="marq" aria-hidden="true"><div></div></div>
     </header>
@@ -1272,10 +1228,10 @@
     <div class="tile dc rv" style="--d:.62s">
       <div class="label">Discord <a href="#" id="dc-link" target="_blank">profile</a></div>
       <div class="box discord" id="dc-box">
-        <div class="thumb" id="dc-avatar"><span class="avatar-ph">F</span><span class="status-dot" id="dc-dot"></span></div>
+        <div class="thumb" id="dc-avatar"><span class="avatar-ph">B</span><span class="status-dot" id="dc-dot"></span></div>
         <div class="info">
-          <div class="t1" id="dc-name">All i need is your love tonight</div>
-          <div class="t2" id="dc-user">@impanneng</div>
+          <div class="t1" id="dc-name">Book</div>
+          <div class="t2" id="dc-user">@bookwrs</div>
           <div class="t3" id="dc-status">online</div>
         </div>
       </div>
@@ -1286,9 +1242,9 @@
       <div class="box">
         <div class="thumb"><span class="avatar-ph" style="color:var(--accent-2)">&lt;/&gt;</span></div>
         <div class="info">
-          <div class="t1" id="act-name">building my website</div>
-          <div class="t2" id="act-detail">html &middot; css</div>
-          <div class="t3" id="act-elapsed">00:00:00 elapsed</div>
+          <div class="t1" id="act-name">Nothing</div>
+          <div class="t2" id="act-detail">&mdash;</div>
+          <div class="t3" id="act-elapsed">&mdash;</div>
         </div>
       </div>
     </div>
@@ -1296,50 +1252,26 @@
     <div class="tile lnk rv" style="--d:.86s">
       <div class="label">Links</div>
       <div class="links">
-          <a class="link rvs" style="--d:1.17s" href="https://www.instagram.com/impanneng" target="_blank">
+          <a class="link rvs" style="--d:1.17s" href="https://www.instagram.com/bookwrs" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
-            <span class="ln"><b>instagram</b><span class="handle">@impanneng</span></span>
+            <span class="ln"><b>instagram</b><span class="handle">@bookwrs</span></span>
             <span class="go" aria-hidden="true">&#8599;</span>
           </a>
-          <a class="link rvs" style="--d:1.27s" href="https://github.com/impanneng" target="_blank">
+          <a class="link rvs" style="--d:1.27s" href="https://github.com/bookwrs" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
-            <span class="ln"><b>github</b><span class="handle">/impanneng</span></span>
+            <span class="ln"><b>github</b><span class="handle">@bookwrs</span></span>
             <span class="go" aria-hidden="true">&#8599;</span>
           </a>
-          <a class="link rvs" style="--d:1.37s" href="https://www.tiktok.com/@ryx.05" target="_blank" rel="noopener">
+          <a class="link rvs" style="--d:1.37s" href="https://www.tiktok.com/@lmmagoatboi" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
-            <span class="ln"><b>tiktok</b><span class="handle">@ryx.05</span></span>
+            <span class="ln"><b>tiktok</b><span class="handle">@lmmagoatboi</span></span>
             <span class="go" aria-hidden="true">&#8599;</span>
           </a>
       </div>
     </div>
 
-    <section class="tile work rv" style="--d:1.0s" aria-label="My work">
-      <div class="label">My work <span class="r">click to open</span></div>
-      <div class="work-list">
-        <a class="proj" id="proj-earth" href="earth.html" target="_blank" rel="noopener">
-          <span class="pv"><canvas id="pv-earth" aria-hidden="true"></canvas><span class="run">&#9654; run</span></span>
-          <span class="meta">
-            <span class="t1">ascii earth 3d</span>
-            <span class="t2">a 3D earth drawn in text &middot; live source view</span>
-            <span class="tags"><span>javascript</span><span>canvas</span><span>3d</span></span>
-          </span>
-          <span class="go">&#8599;</span>
-        </a>
-        <a class="proj" id="proj-eye" href="eye.html" target="_blank" rel="noopener">
-          <span class="pv"><canvas id="pv-eye" aria-hidden="true"></canvas><span class="run">&#9654; run</span></span>
-          <span class="meta">
-            <span class="t1">ascii eye 3d</span>
-            <span class="t2">a watching eye in text &middot; gyro, sound, themes</span>
-            <span class="tags"><span>javascript</span><span>canvas</span><span>web audio</span></span>
-          </span>
-          <span class="go">&#8599;</span>
-        </a>
-      </div>
-    </section>
-
     <footer class="tile foot rv" style="--d:1.2s">
-      <span>impanneng.xyz</span>
+      <span>Bookwrs.xyz</span>
       <span id="uptime">up 00:00:00</span>
       <span class="live">&copy; 2026</span>
     </footer>
@@ -1353,10 +1285,10 @@
      discordId: your Discord User ID (join discord.gg/lanyard first so status can load)
      music.src: link to your .mp3 file (leave "" for no music) */
   const CONFIG = {
-    logo: "IMPANNENG.XYZ",
-    name: "fim",
-    bio: "hi everyone my g",
-    discordId: "1440347042605039790",
+    logo: "Bookwrs.xyz",
+    name: "Book",
+    bio: "luv you all",
+    discordId: "891676816933285898",
     timezone: "Asia/Bangkok",
     music: { src: "20min.mp3", title: "20 Min", artist: "Lil Uzi Vert", cover: "Liluzi.GIF" },   // cover: image next to index.html (leave "" for the plain sleeve)
     bassSync: 0,   // seconds: raise if the visuals feel late, lower if they feel early
@@ -1590,8 +1522,7 @@
 
     const up = Math.floor((Date.now() - start) / 1000);
     document.getElementById("uptime").textContent = "up " + fmt(up);
-    if (!actStart) document.getElementById("act-elapsed").textContent = fmt(up) + " elapsed";
-    else document.getElementById("act-elapsed").textContent = fmt(Math.floor((Date.now()-actStart)/1000)) + " elapsed";
+    document.getElementById("act-elapsed").textContent = actStart ? fmt(Math.max(0, Math.floor((Date.now() - actStart) / 1000))) + " elapsed" : "\u2014";
   }
   let actStart = null;
   setInterval(tick, 1000); tick();
@@ -1622,11 +1553,23 @@
       document.getElementById("dc-box").className = "box discord " + st;
       setSpotify(d.listening_to_spotify && d.spotify ? d.spotify : null);
 
-      const act = (d.activities || []).find(a => a.type !== 4 && a.id !== "spotify:1");
+      // Activity comes from Discord: a game / app first, then the custom status, otherwise "Nothing"
+      const acts = d.activities || [];
+      const act = acts.find(a => a.type !== 4 && a.id !== "spotify:1");
+      const custom = acts.find(a => a.type === 4 && (a.state || (a.emoji && a.emoji.name)));
+      const aName = document.getElementById("act-name"), aDet = document.getElementById("act-detail");
       if (act) {
-        document.getElementById("act-name").textContent = act.name;
-        document.getElementById("act-detail").textContent = act.details || act.state || "—";
-        if (act.timestamps?.start) actStart = act.timestamps.start;
+        aName.textContent = act.name;
+        aDet.textContent = act.details || act.state || "\u2014";
+        actStart = act.timestamps && act.timestamps.start ? act.timestamps.start : null;
+      } else if (custom) {
+        aName.textContent = ((custom.emoji && custom.emoji.name ? custom.emoji.name + " " : "") + (custom.state || "")).trim();
+        aDet.textContent = "custom status";
+        actStart = null;
+      } else {
+        aName.textContent = "Nothing";
+        aDet.textContent = "\u2014";
+        actStart = null;
       }
     } catch (e) { console.warn("Lanyard error", e); }
   }
@@ -2396,7 +2339,7 @@
       raf = requestAnimationFrame(frame);
     }
     // ---- cursor mode: each piece gets its own cursor that grabs it (selection box + size tag), drags it along a curve and drops it with a snap ----
-    const NAMES = ["fim", "cursor", "pixel", "comet", "orbit", "nova", "pulsar", "quasar", "stellar", "agent", "dev", "ghost", "layer", "void"];
+    const NAMES = ["book", "cursor", "pixel", "comet", "orbit", "nova", "pulsar", "quasar", "stellar", "agent", "dev", "ghost", "layer", "void"];
     const CCOL = ["#ff9a2e", "#7c5cff", "#3d8bff", "#e0701a", "#9b6bff", "#2fb7d9"];   // cursor palette (theme: amber / violet / blue)
     const CHILD = ".label, .box, .link, .hero-mid, .bootlog, .hud-chips, .logo";                          // inner parts that get dragged on their own
     const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
@@ -2522,123 +2465,6 @@
   document.querySelector(".logo").addEventListener("dblclick", e => { e.preventDefault(); if (entered) SWARM.run(); });
 
   enter.focus();
-</script>
-
-<script>
-  /* ====== MY WORK: live preview thumbnail ====== */
-  (() => {
-    // tiny rotating ASCII globe for the card thumbnail
-    const cv = document.getElementById("pv-earth"), g = cv.getContext("2d");
-    const SEA = ".:;rxv", WORD = "EARTH";
-    let W = 0, H = 0, raf = 0, visible = true, last = 0;
-    function size() {
-      const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
-      W = r.width; H = r.height; cv.width = Math.round(W * d); cv.height = Math.round(H * d);
-      g.setTransform(d, 0, 0, d, 0, 0);
-    }
-    function draw(t) {
-      if (!W) size();
-      g.fillStyle = "#000"; g.fillRect(0, 0, W, H);
-      const fs = 6, cw = fs * .62, chh = fs * 1.02, R = H * .4, cx = W / 2, cy = H / 2;
-      const grad = g.createRadialGradient(cx, cy, R * .9, cx, cy, R * 1.35);
-      grad.addColorStop(0, "rgba(90,150,255,.22)"); grad.addColorStop(1, "rgba(90,150,255,0)");
-      g.fillStyle = grad; g.fillRect(0, 0, W, H);
-      g.font = `600 ${fs}px "JetBrains Mono", monospace`; g.textBaseline = "middle"; g.textAlign = "center";
-      const rot = t * .00055;
-      for (let y0 = chh / 2; y0 < H; y0 += chh) for (let x0 = cw / 2; x0 < W; x0 += cw) {
-        const x = (x0 - cx) / R, y = (y0 - cy) / R, d2 = x * x + y * y;
-        if (d2 > 1) {   // a few stars
-          const h = Math.abs(Math.sin(x0 * 12.99 + y0 * 78.23) * 43758.5) % 1;
-          if (h > .985) { g.fillStyle = `rgba(200,200,215,${.25 + .5 * Math.abs(Math.sin(t * .002 + h * 40))})`; g.fillText(".", x0, y0); }
-          continue;
-        }
-        const z = Math.sqrt(1 - d2), lon = Math.atan2(x, z) + rot, lat = Math.asin(-y);
-        const land = Math.sin(3 * lon) * Math.cos(2 * lat) + .55 * Math.sin(5 * lon + 1.3) * Math.sin(3 * lat + .7) + .3 * Math.sin(9 * lon - 2 * lat) > .05;
-        const ice = Math.abs(lat) > 1.2;
-        const lit = Math.max(0, -.55 * x - .35 * y + .75 * z), rim = (1 - z) ** 3 * .6;
-        const v = Math.min(1, .12 + .95 * lit + rim);
-        const col = Math.round(x0 / cw), row = Math.round(y0 / chh);
-        const ch = land || ice ? (v > .22 ? WORD[(col + row * 3) % 5] : ".") : SEA[Math.min(SEA.length - 1, v * 1.4 * SEA.length | 0)];
-        g.fillStyle = ice ? `rgb(${230 * v | 0},${235 * v | 0},${245 * v | 0})`
-                    : land ? `rgb(${(40 + 150 * v) | 0},${(90 + 140 * v) | 0},${(40 + 60 * v) | 0})`
-                    : `rgb(${(15 + 60 * v) | 0},${(45 + 110 * v) | 0},${(110 + 145 * v) | 0})`;
-        g.fillText(ch, x0, y0);
-      }
-    }
-    const still = () => document.documentElement.classList.contains("lite") || matchMedia("(prefers-reduced-motion: reduce)").matches;
-    function tick(t) {
-      raf = 0;
-      if (!visible || document.hidden) return;
-      if (t - last > 40) { last = t; draw(t); }   // ~25 fps is plenty for a thumbnail
-      if (!still()) raf = requestAnimationFrame(tick);
-    }
-    const wake = () => { if (!raf) raf = requestAnimationFrame(tick); };
-    if ("IntersectionObserver" in window)
-      new IntersectionObserver(es => { visible = es[es.length - 1].isIntersecting; wake(); }).observe(cv);
-    document.addEventListener("visibilitychange", wake);
-    addEventListener("resize", () => { W = 0; draw(performance.now()); }, { passive: true });
-    document.getElementById("lite-toggle").addEventListener("click", () => setTimeout(wake, 0));
-    draw(0); wake();
-  })();
-</script>
-
-<script>
-  /* ====== MY WORK: live preview thumbnail for the ASCII eye ====== */
-  (() => {
-    const cv = document.getElementById("pv-eye"), g = cv.getContext("2d");
-    const WORD = "WATCHING", RAMP = ".:;i1tL08";
-    let W = 0, H = 0, raf = 0, visible = true, last = 0;
-    function size() {
-      const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
-      W = r.width; H = r.height; cv.width = Math.round(W * d); cv.height = Math.round(H * d);
-      g.setTransform(d, 0, 0, d, 0, 0);
-    }
-    function draw(t) {
-      if (!W) size();
-      g.fillStyle = "#000"; g.fillRect(0, 0, W, H);
-      const fs = 6, cw = fs * .62, chh = fs * 1.02, cx = W / 2, cy = H / 2, R = W * .43;
-      g.font = `600 ${fs}px "JetBrains Mono", monospace`; g.textBaseline = "middle"; g.textAlign = "center";
-      // the eye wanders, and blinks about every 4 s
-      const gx = .2 * Math.sin(t * .0009) + .07 * Math.sin(t * .0023), gy = .07 * Math.sin(t * .0007 + 1);
-      const ph = (t % 4200) / 4200, lid = 1 - .95 * (ph < .07 ? Math.sin(ph / .07 * Math.PI) : 0);
-      for (let y0 = chh / 2; y0 < H; y0 += chh) for (let x0 = cw / 2; x0 < W; x0 += cw) {
-        const x = (x0 - cx) / R, y = (cy - y0) / R, col = Math.round(x0 / cw), row = Math.round(y0 / chh);
-        const s = Math.abs(x) < 1 ? Math.pow(1 - x * x, .8) : 0, up = .5 * s * lid, lo = .34 * s * lid;
-        if (s > 0 && y < up && y > -lo) {
-          const edge = Math.min(up - y, y + lo), dx = x - gx, dy = y - gy, d = Math.hypot(dx, dy);
-          if (edge < .05) { g.fillStyle = "#5a1020"; g.fillText("#", x0, y0); continue; }       // lash line
-          if (Math.hypot(dx + .05, dy - .05) < .035) { g.fillStyle = "#fff"; g.fillText("@", x0, y0); continue; }   // glint
-          if (d < .13) continue;                                                                  // pupil
-          if (d < .36) {                                                                          // iris: letters, red near the pupil
-            const k = (d - .13) / .23;
-            g.fillStyle = `rgb(${210 - 80 * k | 0},${60 + 90 * k | 0},${70 + 90 * k | 0})`;
-            g.fillText(WORD[(col + row * 3) % WORD.length], x0, y0); continue;
-          }
-          const v = Math.min(1, .45 + .55 * (1 - x * x) * Math.min(1, edge * 5));               // white of the eye + a few veins
-          const vein = Math.sin(x * 22 + y * 9) * Math.sin(y * 17 - x * 6) > .8;
-          g.fillStyle = vein ? `rgb(${200 * v | 0},${30 * v | 0},${50 * v | 0})` : `rgb(${235 * v | 0},${225 * v | 0},${225 * v | 0})`;
-          g.fillText(vein ? "~" : RAMP[Math.min(RAMP.length - 1, v * RAMP.length | 0)], x0, y0);
-        } else {                                                                                   // skin: scattered dim dots around the eye
-          const h = Math.abs(Math.sin(x0 * 12.99 + y0 * 78.23) * 43758.5) % 1;
-          if (h > .93 && Math.hypot(x, y * 1.6) < 1.5) { g.fillStyle = `rgba(190,60,80,${.25 + .4 * h})`; g.fillText(".", x0, y0); }
-        }
-      }
-    }
-    const still = () => document.documentElement.classList.contains("lite") || matchMedia("(prefers-reduced-motion: reduce)").matches;
-    function tick(t) {
-      raf = 0;
-      if (!visible || document.hidden) return;
-      if (t - last > 40) { last = t; draw(t); }   // ~25 fps is plenty for a thumbnail
-      if (!still()) raf = requestAnimationFrame(tick);
-    }
-    const wake = () => { if (!raf) raf = requestAnimationFrame(tick); };
-    if ("IntersectionObserver" in window)
-      new IntersectionObserver(es => { visible = es[es.length - 1].isIntersecting; wake(); }).observe(cv);
-    document.addEventListener("visibilitychange", wake);
-    addEventListener("resize", () => { W = 0; draw(performance.now()); }, { passive: true });
-    document.getElementById("lite-toggle").addEventListener("click", () => setTimeout(wake, 0));
-    draw(0); wake();
-  })();
 </script>
 
 <script>
